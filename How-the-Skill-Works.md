@@ -2,6 +2,8 @@
 
 *Explanatory page. Canonical source: [`core/workflow.md`](https://github.com/amirbena/career-target-intellgence/blob/main/core/workflow.md), [`workflows/`](https://github.com/amirbena/career-target-intellgence/tree/main/workflows), [`references/workflow-routing.md`](https://github.com/amirbena/career-target-intellgence/blob/main/skills/career-targeting-intelligence/references/workflow-routing.md).*
 
+> This page is the short overview. For the full mechanics (request lifecycle, data model, verification, trust layer, ranking, and state), see [[Architecture]].
+
 ## The default: a job-first journey
 
 For "find me jobs" and equivalent requests, the Skill runs the **Job Search Journey**:
