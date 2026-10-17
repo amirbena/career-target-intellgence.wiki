@@ -102,18 +102,28 @@ Three details matter:
 Everything the Skill produces is built from typed **records**, each with required fields, evidence, a `checked_at` date, and a lifecycle status. Records reference one another instead of nesting.
 
 ```mermaid
-flowchart LR
-    CP["Candidate Profile<br/>who the candidate is"] --> SC["Search Criteria<br/>what to look for"]
-    SC --> CO["Company Record<br/>identity, type, tech evidence,<br/>hiring evidence"]
-    SC --> JR["Job Record<br/>one discovered role,<br/>availability, fit gate"]
-    CO --- CS["Company State Record<br/>layoffs, freezes, funding:<br/>time-sensitive events"]
+flowchart TB
+    CP["Candidate Profile"] --> SC["Search Criteria"]
+    SC --> CO["Company Record"]
+    SC --> JR["Job Record"]
+    CO --- CS["Company State Record"]
     JR --- CS
-    CO --> PR["Person Record<br/>recruiter or hiring manager"]
+    CO --> PR["Person Record"]
     JR --> PR
-    PR --- AR["Activity Record<br/>public post evidence, A0 to A4"]
-    AR -. "never proves a role is open" .-> JR
-    RS["Research State<br/>stage statuses, resume point"] -. "tracks progress of all of the above" .-> CP
+    PR --- AR["Activity Record"]
+    RS["Research State"] -.-> CP
 ```
+
+| Record | Holds |
+| --- | --- |
+| Candidate Profile | who the candidate is professionally |
+| Search Criteria | what to look for, and what to avoid |
+| Company Record | identity, type, technology and hiring evidence |
+| Job Record | one discovered role: availability and fit-gate state |
+| Company State Record | time-sensitive events: layoffs, freezes, funding |
+| Person Record | a recruiter or hiring manager |
+| Activity Record | public post evidence on the A0 to A4 ladder (never proves a role is open) |
+| Research State | stage statuses and the resume point; tracks progress of all of the above |
 
 Design choices worth knowing:
 
@@ -130,19 +140,19 @@ The default for "find me jobs". Each stage has one job, and each hands records t
 
 ```mermaid
 flowchart TB
-    S1["1. Candidate Profile<br/>extract, classify tech as primary,<br/>secondary, or familiar, confirm with user"] --> S2["2. Search Criteria<br/>roles, seniority, stack strictness,<br/>commute, company types"]
-    S2 --> S3["3. Job Discovery<br/>wide net: careers pages, boards,<br/>recruiter posts. Identity only."]
-    S3 --> S4["4. Job Verification<br/>official-site cross-check, dated"]
-    S4 --> GA{"Gate A<br/>availability"}
-    GA -- "open or likely open" --> GB{"Gate B<br/>candidate fit"}
-    GA -- "fails" --> REJ
-    GB -- "passes" --> S5["5. Company State<br/>context for each surviving role"]
-    GB -- "hard constraint violated" --> REJ
-    S5 --> S6["6. People discovery<br/>recruiters and managers"]
-    S6 --> S7["7. Outreach prioritization<br/>manual next actions"]
-    S5 -. "primary output" .-> VJM(["Verified Jobs Map"])
-    REJ(["Unverified and Rejected<br/>Job Leads, each with a reason"])
+    S1["1. Candidate Profile"] --> S2["2. Search Criteria"]
+    S2 --> S3["3. Job Discovery"]
+    S3 --> S4["4. Job Verification"]
+    S4 --> GA{"Gate A:<br/>open?"}
+    GA -- "yes" --> GB{"Gate B:<br/>fits?"}
+    GA -- "no" --> REJ(["Rejected Leads,<br/>with reasons"])
+    GB -- "yes" --> S5["5. Company State<br/>context only"]
+    GB -- "no" --> REJ
+    S5 --> VJM(["Verified Jobs Map"])
+    S5 --> S6["6. People discovery"]
+    S6 --> S7["7. Outreach prioritization"]
 ```
+
 
 Notes by stage:
 
