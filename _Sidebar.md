@@ -5,6 +5,7 @@
 - [[How the Skill Works|How-the-Skill-Works]]
 
 **Reference**
+- [[Architecture]]
 - [[Skill Anatomy|Skill-Anatomy]]
 - [[References]]
 - [[Templates]]

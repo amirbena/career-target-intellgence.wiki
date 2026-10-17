@@ -14,9 +14,10 @@ This Wiki explains the **Claude Skill** that does the work: what it does, how it
 3. [[Templates]]: what each output looks like.
 
 **I want to understand how it is built**
-1. [[Skill Anatomy|Skill-Anatomy]]: `SKILL.md`, references, templates, and how they relate to the canonical sources.
-2. [[References]]: every reference file and the canonical sources it adapts.
-3. [[Templates]]: every output template and its canonical contract.
+1. [[Architecture]]: the big picture, with diagrams.
+2. [[Skill Anatomy|Skill-Anatomy]]: `SKILL.md`, references, templates, and how they relate to the canonical sources.
+3. [[References]]: every reference file and the canonical sources it adapts.
+4. [[Templates]]: every output template and its canonical contract.
 
 **I want to contribute**
 1. [[Extending the Skill|Extending-the-Skill]]: adding or changing a reference or template, and the validation expected before merge.

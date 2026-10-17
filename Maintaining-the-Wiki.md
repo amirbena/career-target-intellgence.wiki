@@ -39,7 +39,7 @@ The Wiki is updated by hand, with no automation. After a change in the main repo
 
 - adds, removes, or renames a file under `skills/career-targeting-intelligence/references/` or `templates/` (update [[References]] or [[Templates]], including the canonical source links);
 - changes a reference's or template's purpose, inputs, or outputs;
-- changes the trigger policy, operating modes, or journeys the Wiki summarizes;
+- changes the trigger policy, operating modes, or journeys the Wiki summarizes, or the surfaces, packages, or journey order shown on [[Architecture]];
 - moves or renames a canonical file the Wiki links to.
 
 Order: merge the main-repository change first, then edit the Wiki. Mention the main-repository PR in the Wiki edit message. If the Wiki update has to wait, note it as a follow-up in the main PR description so it is not lost.
